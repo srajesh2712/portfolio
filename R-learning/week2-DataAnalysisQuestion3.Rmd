@@ -1,0 +1,71 @@
+---
+title: "week2-DataAnalysis-Question2"
+output: html_document
+date: "2025-10-11"
+---
+
+ownload the data MATPMDA_week02_global.csv from Blackboard. This datasets contains
+a range of information about countries.
+(a) Open the file in Excel and look at the data. Notice that there are a lot of missing
+values.
+(b) Open the file in R global = read.csv(file.choose(), header=TRUE)
+(c) How many countries are represented in this dataset? (Hint: Use dim(x))
+(d) What type of graph would be appropriate for displaying the GDP variable? Discuss.
+Construct this graph and describe what it shows.
+(e) Compute the mean and median GDP. Compare the two numbers and comment on
+what this tells you about the distribution of the GDP. Note you will need to add the
+option na.rm=TRUE to the mean and median commands.
+(f) What type of graph would be appropriate for displaying the relationship between
+male and female literacy rates? Discuss. Construct this graph and describe the
+relationship shown.
+(g) What type of graph would be appropriate for displaying the relationship between
+female literacy across continents? Discuss. Construct this graph and describe the
+relationship shown.
+4
+(h) Explore the function by in the R help pages. Apply this function to explore summary
+statistics for female literacy rate by continent.
+
+```{r}
+
+global = read.csv('MATPMDA_week02_global.csv', header=TRUE)
+
+```
+(c) How many countries are represented in this dataset? (Hint: Use dim(x))
+```{r}
+dim(global)
+countries <- global$Country
+mean(table(countries)>1)
+```
+we are checking if there are duplicate countries in the dataset
+```{r}
+length(countries)
+
+
+```
+(d) What type of graph would be appropriate for displaying the GDP variable? Discuss.
+Construct this graph and describe what it shows.
+
+```{r}
+gdp <- global$GDP
+plot(gdp)
+hist(gdp)
+
+valid_gdp <- subset(global, !is.na(GDP))
+gdp <- valid_gdp$GDP
+
+
+hist(gdp, main="Filtered GDP ignoring NA")
+ 
+boxplot(gdp)
+barplot(gdp, names.arg = valid_gdp$Country)
+gdp_log <- log(gdp)
+mean(gdp_log)
+median(gdp_log)
+hist(gdp_log)
+
+
+```
+(g) What type of graph would be appropriate for displaying the relationship between
+female literacy across continents? Discuss. Construct this graph and describe the
+relationship shown.
+```{r}

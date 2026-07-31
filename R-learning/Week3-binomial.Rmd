@@ -1,0 +1,71 @@
+---
+title: "week3-binomial"
+output: html_document
+date: "2025-10-16"
+---
+
+Question
+
+Let X∼bin(13,0.8)
+
+. This means that we have 13 independent Bernoulli trials, each with a probability of 0.8 of success.
+
+Compute the following probabilities using the R function dbinom(k,n,p) and the formula: P(X=k)=(nk)pk(1−p)n−k
+. Note that (nk)=n!k!(n−k)!
+
+. Check that you get the same answer using both methods.
+
+
+    P(X=10)
+n = 13
+x = 10
+p = 0.8 
+(13!/10!*(13-10)! )* 0.8^10 ( 1-0.8)^13-10
+factorial(13)/(factorial(10)*factorial(3))
+286*"0.0008589935
+0.2456721
+
+```{r}
+ dbinom(10,13,0.8)
+```
+P(X≤9)
+
+```{r}
+ 1 - (dbinom(10,13,0.8)+dbinom(11,13,0.8)+dbinom(12,13,0.8) + dbinom(13,13,0.8))
+ 
+ pbinom(9,13,0.8)
+```
+Question
+
+According to one study, The proportion of adults (18 years or older) who admit to texting while driving is 47%. Suppose you randomly select ten adult drivers and ask if they text while driving (do you think this percentage is realistic?); you may assume the drivers are independent. Say X
+is the number of drivers in the sample who admit to texting while driving. If X is modelled by a binomial random variable, state n and p
+
+.
+
+    Compute the probability mass function for all values of X
+
+using R.
+
+Construct a probability histogram of X
+
+.
+
+Compute the expected value and standard deviation for X
+and verify numerically
+
+
+p = 0.47
+
+n = 10 
+
+```
+```{r}
+x <- 0:10
+dbinom(x,10,0.47)
+hist(dbinom(x,10,0.47))
+
+n<-10
+p<-0.47
+n*p
+
+10*0.47*(1-0.47)

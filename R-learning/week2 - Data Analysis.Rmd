@@ -92,3 +92,79 @@ quantiles[[3]] + 1.5*IQR_val
 boxplot(fish)
 ```
 we observe that one fish has lengthless than the minimum outlier level. This can be seen from the boxplot
+
+
+#Question d 
+Construct a histogram of the fish data. Is the data symmetric? Are there any
+outliers
+
+```{r}
+hist(fish)
+mean(fish)
+median(fish)
+
+```
+The data looks symmetrical wtih mean and median close together
+
+Yes there is an outlier at the start ofthe histogram. 
+
+
+##Question e
+construct a boxplot of the fish data. Is the data symmetric? Are there any outliers?
+
+```{r}
+boxplot(fish)
+```
+Yes the data looks symmetrical as the median splits the box into symmetrical half.
+One outlier can be seen from the boxplot at the lower end of the box 
+
+
+##Question f
+(f) Compute the min, max, median, 1st quartile and 3rd quartile of this data. Compare
+the values with the boxplot computed above.
+summary(fish)
+
+```{r}
+min(fish)
+max(fish)
+mean(fish)
+median(fish)
+quantiles <- quantile(fish,prob = c(0.25,0.5,0.75))
+quantiles
+summary(fish)
+
+
+```
+## Question g 
+Compute compute the mean, standard deviation and variance of this dataset. Verify
+
+```{r}
+mean(fish)
+sd(fish)
+var(fish)
+
+```
+We observe that the variance = the square of  standard deviation 
+that the variance = (standard deviation) squared.
+
+## question (h) 
+What percentage of the sample are smaller than the legal limit of 30cm?
+
+```{r}
+less_30 <- table(fish<30)
+ less_30[[2]]/ length(fish)
+ 
+```
+ Alternate method
+ ```{r}
+ mean(fish<30)*100
+ ```
+ Write three sentences describing this dataset.
+ 
+ The data set consisting of length of various snapper 1 fishes seems to be symmetrical. 
+ Most of the fishes in the list are having a length around 50 cm.
+ The curve steeps out around 15 cm from the pek and most of the fishes are within this region. 
+ We also observe a fish which is very small in length in the outlier region. 
+ We can predict that the fishes caught for capturing the length are all mostly in the same age group or in the life cycle. Few fishes are really big and they might be of very large age. 
+Very few are in small range which means that the fishes are young. 
+The fishes in this area have an average length of around 50 cm. 
